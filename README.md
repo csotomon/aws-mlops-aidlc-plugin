@@ -164,3 +164,7 @@ SEMMA/KDD profiles should explicitly label the business/deployment/operations
 steps added for production. The shared platform must not be duplicated per method.
 
 See the [AWS MLOps user guide](docs/aws-mlops.md).
+
+## License
+
+MIT-0 (see `LICENSE`), the same license as the upstream AI-DLC repository.

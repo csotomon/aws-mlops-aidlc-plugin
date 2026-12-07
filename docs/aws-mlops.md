@@ -7,8 +7,8 @@ and shares one AWS SageMaker platform across future methodology profiles.
 ## Start with the platform
 
 Install and compose the plugin in the project you want AI-DLC to deliver, using
-your [harness's setup](../../../docs/guide/harnesses/README.md) and the
-[plugin installation procedure](../../../docs/harness-engineering/10-authoring-a-plugin.md#5-distribution--install).
+your [harness's setup](https://awslabs.github.io/aidlc-workflows/guide/00-introduction/) and the
+[plugin installation procedure](https://awslabs.github.io/aidlc-workflows/harness-engineering/10-authoring-a-plugin/).
 This repository's `dist/plugins/aws-mlops/<harness>/` projections are generated
 development assets; they are not a published marketplace release.
 
@@ -85,7 +85,7 @@ CRISP-ML(Q) has a
 revision `1.0.0`. It supplies phase goals, tasks, evidence and correction paths
 along with quality/risk assessment in every phase. The publication's section
 references are mapped to 20 plugin requirements in
-`plugins/aws-mlops/tools/aws-mlops-crisp-mlq.ts`. This is a documented AWS adaptation,
+`tools/aws-mlops-crisp-mlq.ts`. This is a documented AWS adaptation,
 not a conformance certification or a requirement that the model recall the paper.
 
 The shared knowledge loader supplies the reference to the phase's workers.

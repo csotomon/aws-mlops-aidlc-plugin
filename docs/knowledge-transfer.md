@@ -256,20 +256,21 @@ Cómo interpretarlo:
 
 ## 9. Build, instalación y selección
 
-### Build y verificación (desde el checkout fuente de AI-DLC)
+### Build y verificación (desde la raíz de este repositorio)
+
+El validador exige que la carpeta se llame `aws-mlops`:
+`git clone https://github.com/csotomon/aws-mlops-aidlc-plugin aws-mlops`.
 
 ```bash
-bun core/tools/aidlc-plugin-validate.ts plugins/aws-mlops --json
-bun scripts/package.ts
-bun scripts/package.ts --check          # byte-identical entre dos builds limpios
-bun test plugins/aws-mlops/tests
-bun core/tools/aidlc-plugin-test.ts plugins/aws-mlops \
-  --install dist/kiro --harness kiro --json
+aidlc plugin validate . --json
+aidlc plugin build kiro-ide dist/kiro-ide   # o claude, codex, cursor, kiro, opencode, copilot
+aidlc plugin test . --install <proyecto> --harness kiro-ide
+bun test tests/crisp-mlq.test.ts tests/evidence.test.ts tests/crisp-mlq-benchmark.test.ts
 ```
 
-El packager emite las **siete proyecciones de harness** en
-`dist/plugins/aws-mlops/<harness>/`. Esas proyecciones **no son fuente**: no se
-editan ni se commitean; se regeneran.
+`tests/plugin.test.ts` solo corre dentro del checkout de AI-DLC (`plugins/aws-mlops/`),
+porque importa utilidades de ese checkout. Las proyecciones generadas en `dist/`
+**no son fuente**: no se editan ni se commitean; se regeneran.
 
 ### Selección en el proyecto destino
 
@@ -322,7 +323,7 @@ activo sin flag de agente. AI-DLC en Kiro funciona mejor con **Claude Opus 4.8**
   EventBridge. Verifica la disponibilidad regional/por-cliente vigente al
   implementar.
 - **Checks con modelos reales (opcional, gastan tokens):**
-  `AIDLC_MLOPS_LIVE=1 bun test plugins/aws-mlops/tests/crisp-mlq-live.test.ts`
+  `AIDLC_MLOPS_LIVE=1 bun test tests/crisp-mlq-live.test.ts`
   usa la autenticación y el proveedor existentes de tu CLI, no contacta
   SageMaker, y guarda reportes/transcripts bajo
   `tests/logs/aws-mlops-methodology/`. En Kiro el modelo recomendado es Claude
@@ -350,7 +351,7 @@ operación que añaden para producción.
 
 ## 12. Mapa rápido de archivos para onboarding
 
-Rutas relativas a este archivo (`plugins/aws-mlops/docs/knowledge-transfer.md`).
+Rutas relativas a este archivo (`docs/knowledge-transfer.md`).
 
 | Quiero entender… | Mira… |
 |---|---|
@@ -361,6 +362,6 @@ Rutas relativas a este archivo (`plugins/aws-mlops/docs/knowledge-transfer.md`).
 | El mapeo fase→evidencia | `../tools/aws-mlops-crisp-mlq.ts` |
 | Cómo se enriquecen stages del core | cualquier archivo en `../contributions/` |
 | Las personas que trabajan los stages | `../agents/aws-mlops-*-agent.md` |
-| Cómo funciona el mecanismo de plugins | `../../../docs/reference/18-plugin-mechanism.md` |
-| Guía de autoría de plugins | `../../../docs/harness-engineering/10-authoring-a-plugin.md` |
+| Cómo funciona el mecanismo de plugins | https://awslabs.github.io/aidlc-workflows/reference/18-plugin-mechanism/ |
+| Guía de autoría de plugins | https://awslabs.github.io/aidlc-workflows/harness-engineering/10-authoring-a-plugin/ |
 | Guía de usuario del plugin | `aws-mlops.md` |
